@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", serif;
+  --font-script: "Great Vibes", cursive;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand-cream: #fff8f3;
+  --color-brand-plum: #1f041b;
+  --color-brand-plum-deep: #381932;
+  --color-brand-accent: #78526f;
+  
+  --color-surface-container: #f8ecdf;
+  --color-on-surface: #201b13;
+  --color-on-surface-variant: #4e444a;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-cream text-on-surface font-sans selection:bg-brand-accent/30;
+  }
+}
+
+/* Custom transitions for a "living" feel */
+.stagger-reveal > * {
+  @apply opacity-0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-cream;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-brand-plum/20 rounded-full hover:bg-brand-plum/40 transition-colors;
+}
