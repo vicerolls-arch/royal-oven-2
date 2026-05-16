@@ -203,6 +203,13 @@ i18n
   .init({
     resources,
     fallbackLng: 'en',
+    detection: {
+      order: ['localStorage', 'navigator'],
+      caches: ['localStorage']
+    },
+    react: {
+      useSuspense: false
+    },
     interpolation: {
       escapeValue: false
     }

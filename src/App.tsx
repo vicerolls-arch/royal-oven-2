@@ -1,5 +1,5 @@
-import { motion, AnimatePresence } from 'motion/react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { useEffect } from 'react';
 import Navbar from './pages/components/Navbar';
 import Footer from './pages/components/Footer';
 import Home from './pages/Home';
@@ -13,33 +13,32 @@ import Contact from './pages/Contact';
 import OrderNow from './pages/OrderNow';
 
 export default function App() {
-  const location = useLocation();
+  useEffect(() => {
+    // Testing the linked bakery engine (backend)
+    fetch('/api/health')
+      .then(res => res.json())
+      .then(data => console.log('Bakery Engine:', data.message))
+      .catch(err => console.error('Bakery Engine Link Error:', err));
+  }, []);
 
   return (
     <div className="min-h-screen flex flex-col font-sans">
       <Navbar />
-      <AnimatePresence mode="wait">
-        <motion.main
-          key={location.pathname}
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="flex-grow"
-        >
-          <Routes location={location}>
-            <Route path="/" element={<Home />} />
-            <Route path="/menu" element={<Menu />} />
-            <Route path="/story" element={<Story />} />
-            <Route path="/locations/dar-es-salaam" element={<DarEsSalaamGallery />} />
-            <Route path="/locations/mwanza" element={<MwanzaGallery />} />
-            <Route path="/locations/dodoma" element={<DodomaGallery />} />
-            <Route path="/reservations" element={<Reservations />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/order" element={<OrderNow />} />
-          </Routes>
-        </motion.main>
-      </AnimatePresence>
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/story" element={<Story />} />
+          <Route path="/locations/dar-es-salaam" element={<DarEsSalaamGallery />} />
+          <Route path="/locations/mwanza" element={<MwanzaGallery />} />
+          <Route path="/locations/dodoma" element={<DodomaGallery />} />
+          <Route path="/reservations" element={<Reservations />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/order" element={<OrderNow />} />
+          {/* Catch-all route to redirect back home */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
       <Footer />
     </div>
   );

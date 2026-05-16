@@ -9,7 +9,7 @@ export default function Footer() {
     i18n.changeLanguage(lng);
   };
 
-  const currentLanguage = i18n.language.split('-')[0];
+  const currentLanguage = i18n.language ? i18n.language.split('-')[0] : 'en';
 
   const languages = [
     { code: 'en', name: 'English' },

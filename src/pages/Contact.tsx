@@ -1,4 +1,4 @@
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 import { Instagram, Send } from 'lucide-react';
 
 export default function Contact() {

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, ArrowLeft, Plus, Minus, ShoppingBag, MapPin, Phone, User, Home, CheckCircle2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 
@@ -282,7 +282,7 @@ export default function OrderNow() {
               <div className="absolute inset-0 bg-brand-plum/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center pointer-events-none">
                 <div className="text-center space-y-4 p-4">
                   <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
-                    <ShoppingBag className="text-brand-plum" size={20} md:size={24} />
+                    <ShoppingBag className="text-brand-plum w-5 h-5 md:w-6 md:h-6" />
                   </div>
                   <span className="font-serif text-2xl md:text-3xl text-white font-bold block italic uppercase tracking-widest">Order Now</span>
                 </div>
@@ -296,7 +296,7 @@ export default function OrderNow() {
               onClick={handlePrev}
               className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-brand-plum/10 text-brand-plum flex items-center justify-center hover:bg-brand-plum hover:text-white transition-all duration-300"
             >
-              <ArrowLeft size={18} md:size={24} />
+              <ArrowLeft className="w-5 h-5 md:w-6 md:h-6" />
             </button>
             <div className="flex items-center gap-1 md:gap-2">
               {filteredMeals.map((_, i) => (
@@ -307,7 +307,7 @@ export default function OrderNow() {
               onClick={handleNext}
               className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-brand-plum/10 text-brand-plum flex items-center justify-center hover:bg-brand-plum hover:text-white transition-all duration-300 shadow-xl"
             >
-              <ArrowRight size={18} md:size={24} />
+              <ArrowRight className="w-5 h-5 md:w-6 md:h-6" />
             </button>
           </div>
         </div>
